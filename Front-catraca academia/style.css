@@ -1,0 +1,337 @@
+/* Importando uma fonte mais robusta */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    /* Fundo escuro luxuoso para destacar o "Shape" */
+    background: radial-gradient(circle at top, #1f2937 0%, #111827 100%);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #ffffff;
+    padding: 20px;
+}
+
+header {
+    padding: 20px 20px 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: transparent;
+}
+
+.logo {
+    width: 260px;
+    height: auto;
+    filter: brightness(0) invert(1);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 20px;
+    gap: 24px;
+}
+
+/* Efeito de Vidro (Glassmorphism) nos cards */
+.visor, .teclado-container {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    width: 100%;
+}
+
+.visor {
+    padding: 18px 24px;
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+}
+
+.visor input {
+    width: 100%;
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    letter-spacing: 6px;
+    outline: none;
+    padding: 10px 0;
+    font-family: 'Plus Jakarta Sans', monospace;
+}
+
+.visor input::placeholder {
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: 400;
+}
+
+/* Container do teclado - agora com padding proporcional */
+.teclado-container {
+    padding: 16px;
+    width: 100%;
+    overflow: hidden; /* Previne qualquer vazamento */
+}
+
+/* Teclado - grid 3 colunas fixo, sem estourar */
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+/* Botões numéricos - tamanho responsivo sem overflow */
+.btn-numero {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    font-size: clamp(20px, 6vw, 32px);
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    font-family: 'Plus Jakarta Sans', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Botões de ação (Limpar e Confirmar) - mesmo estilo mas com ícones */
+.btn-acao {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.btn-acao svg {
+    width: clamp(18px, 5vw, 24px);
+    height: clamp(18px, 5vw, 24px);
+    stroke: rgba(255, 255, 255, 0.8);
+    transition: all 0.2s ease;
+}
+
+.btn-acao:hover svg {
+    stroke: #ffffff;
+    transform: scale(1.05);
+}
+
+/* Efeitos hover para todos os botões */
+.btn-numero:hover, .btn-acao:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.12);
+}
+
+.btn-numero:active, .btn-acao:active {
+    transform: scale(0.97);
+}
+
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 16px 28px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #111827;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 300px;
+}
+
+.toast.sucesso {
+    border-left: 6px solid #10b981; /* Verde */
+}
+
+.toast.erro {
+    border-left: 6px solid #ef4444; /* Vermelho */
+}
+
+.toast.hidden {
+    top: -100px;
+    opacity: 0;
+}
+
+/* CORREÇÃO IMPORTANTE: Garantir que nada ultrapasse o container no tablet */
+@media (max-width: 768px) {
+    .container {
+        max-width: 500px;
+        padding: 15px;
+    }
+    
+    .teclado-container {
+        padding: 12px;
+    }
+    
+    .teclado {
+        gap: 10px;
+    }
+    
+    .btn-numero, .btn-acao {
+        border-radius: 16px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        max-width: 520px;
+    }
+    
+    .teclado {
+        gap: 12px;
+    }
+    
+    .teclado-container {
+        padding: 14px;
+    }
+}
+
+/* Garantia absoluta contra overflow em tablets */
+@media (orientation: landscape) and (max-height: 800px) {
+    body {
+        justify-content: flex-start;
+        padding: 15px;
+    }
+    
+    header {
+        padding: 10px;
+    }
+    
+    .logo {
+        width: 200px;
+    }
+    
+    .container {
+        gap: 18px;
+        padding: 15px;
+        max-width: 600px;
+    }
+    
+    .visor {
+        padding: 12px 20px;
+        min-height: 70px;
+    }
+    
+    .visor input {
+        font-size: 24px;
+        letter-spacing: 4px;
+    }
+    
+    .teclado-container {
+        padding: 10px;
+    }
+    
+    .teclado {
+        gap: 8px;
+    }
+    
+    .btn-numero, .btn-acao {
+        border-radius: 14px;
+    }
+}
+
+/* Estilo para tablets em retrato (garantindo que não vaze) */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+    .container {
+        max-width: 480px;
+        padding: 20px;
+    }
+    
+    .teclado {
+        gap: 12px;
+    }
+    
+    .teclado-container {
+        padding: 16px;
+    }
+    
+    .logo {
+        width: 280px;
+    }
+}
+
+/* Estilo para tablets maiores (iPad Pro, etc) */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 580px;
+    }
+    
+    .teclado {
+        gap: 14px;
+    }
+    
+    .btn-numero, .btn-acao {
+        border-radius: 24px;
+    }
+    
+    .logo {
+        width: 300px;
+    }
+}
+
+/* Feedback visual para toque (remove hover em dispositivos touch) */
+@media (hover: none) and (pointer: coarse) {
+    .btn-numero:hover, 
+    .btn-acao:hover {
+        transform: none;
+        background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .btn-numero:active, 
+    .btn-acao:active {
+        transform: scale(0.96);
+        background: rgba(255, 255, 255, 0.12);
+    }
+}
+
+/* Animação suave de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.visor, .teclado-container {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.teclado-container {
+    animation-delay: 0.1s;
+    opacity: 0;
+}

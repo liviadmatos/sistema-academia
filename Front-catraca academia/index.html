@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css">
+    <title>ProShape - Academia</title>
+</head>
+<body>
+    <div id="toast" class="toast hidden"></div>
+    <header>
+        <div class="logo-area">
+            <img src="logo.png" alt="Logo Academia" class="logo">
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="visor">
+            <input type="text" id="display" placeholder="Digite seu CPF" readonly>
+        </div>
+
+        <div class="teclado-container">
+            <div class="teclado">
+                <button type="button" class="btn-numero">1</button>
+                <button type="button" class="btn-numero">2</button>
+                <button type="button" class="btn-numero">3</button>
+                <button type="button" class="btn-numero">4</button>
+                <button type="button" class="btn-numero">5</button>
+                <button type="button" class="btn-numero">6</button>
+                <button type="button" class="btn-numero">7</button>
+                <button type="button" class="btn-numero">8</button>
+                <button type="button" class="btn-numero">9</button>
+                
+                <!-- Botão Limpar (esquerda do 0) com ícone -->
+                <button type="button" class="btn-acao btn-limpar" aria-label="Limpar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18"/>
+                        <path d="M8 6V4h8v2"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+                        <path d="M10 11v6"/>
+                        <path d="M14 11v6"/>
+                    </svg>
+                </button>
+                
+                <button type="button" class="btn-numero">0</button>
+                
+                <!-- Botão Confirmar (direita do 0) com ícone -->
+                <button type="button" class="btn-acao btn-confirmar" aria-label="Confirmar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+
+    <script src="script.js"></script>
+
+</body>
+</html>
